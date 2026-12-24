@@ -2,9 +2,10 @@
 
 void setup() {
   delay(3000);
-  Keyboard.begin(KeyboardLayout_de_DE); // deutsches Layout
+   // swap to deutsches Layout
+  Keyboard.begin(KeyboardLayout_de_DE);
 
-  // Win + R
+  //enter the Win + R
   Keyboard.press(KEY_LEFT_GUI);
   Keyboard.press('r');
   delay(100);
@@ -13,7 +14,7 @@ void setup() {
 
   Keyboard.print("powershell");
   Keyboard.write(KEY_RETURN);
-  delay(2000);                          // warten, bis PowerShell offen ist
+  delay(2000);                        
 
   Keyboard.print("Set-WinUILanguageOverride -Language en-US");
   Keyboard.write(KEY_RETURN);
