@@ -6,11 +6,13 @@ void mitShift(uint8_t taste) {
   Keyboard.release(KEY_LEFT_SHIFT);
 }
 
-// Arduino: de_DE, Windows: US
 void tippe(const char *text) {
   for (; *text; text++) {
     switch (*text) {
       case '(':  Keyboard.write(')');  break;
+      case ':':  mitShift(0xBB);       break;
+      case ';':  Keyboard.write(0xBB); break;
+      case '|':  mitShift(0xBA);       break;
       case ')':  Keyboard.write('=');  break;
       case '-':  Keyboard.write(0xB5); break;
       case '=':  Keyboard.write(0xB6); break;
@@ -32,7 +34,6 @@ void setup() {
   delay(3000);
   Keyboard.begin(KeyboardLayout_de_DE);
 
-  // Win + R
   Keyboard.press(KEY_LEFT_GUI);
   Keyboard.press('r');
   delay(100);
@@ -63,31 +64,15 @@ void setup() {
   Keyboard.write(KEY_RETURN);
   delay(500); 
   
-  // add logic to the thing 
-   // deaktiviert
-   /*
-     Keyboard.print("Disable-PnpDevice -InstanceId $maus -Confirm:$false");
-  Keyboard.write(KEY_RETURN);
-   // aktiivieren 
-  Keyboard.print("Enable-PnpDevice -InstanceId $maus -Confirm:$false");
-  Keyboard.write(KEY_RETURN);
-
-   */
-
-  //$maus = Get-PnpDevice -Class Mouse -PresentOnly | Select-Object -First 1 -ExpandProperty InstanceId
- 
-  // $status = (Get-PnpDevice -InstanceId $maus).Status
   tippe("$status = (Get-PnpDevice -InstanceId $maus).Status");
   delay(2000);
-  tippe("if ($status -contains 'OK') {Write-Host 'Maus ist AKTIV'} else {Write-Host 'Maus ist DEAKTIVIERT'}");
+  tippe("if ($status -eq 'OK') {Write-Host 'Maus ist AKTIV'; Disable-PnpDevice -InstanceId $maus -Confirm:$false} else {Write-Host 'Maus ist DEAKTIVIERT'; Enable-PnpDevice -InstanceId $maus -Confirm:$false}");
 
   Keyboard.write(KEY_RETURN);
-  //Keyboard.println("if ($status -contains 'OK') {Write-Host 'Maus ist AKTIV'} else {Write-Host 'Maus ist DEAKTIVIERT'}");
-  //Keyboard.write(KEY_RETURN);
+
   delay(500); 
   
-
-
+  tippe("Set-WinUserLanguageList de-DE, en-US -Force");
 
   Keyboard.end();
 }
